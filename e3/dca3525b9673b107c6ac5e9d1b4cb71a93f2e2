@@ -22,8 +22,8 @@ mozjs/src/engine/realm.rs
       },
       "human_author": "daodaoliehuo <liwei39@huawei.com>",
       "custom_attributes": {
-        "stats_models": {"DeepSeek-V4.1-Flash-1017":{"additions":77}},
-        "stats_total_additions": 77
+        "stats_models": {"DeepSeek-V4.1-Flash-1017":{"additions":154}},
+        "stats_total_additions": 154
       }
     }
   }
