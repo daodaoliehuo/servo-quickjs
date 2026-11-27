@@ -1,0 +1,30 @@
+mozjs/src/engine/webassembly.js
+  s_ddaf920f455d44::t_cc069a383045ff 1-55
+mozjs/src/engine/realm.rs
+  s_ddaf920f455d44::t_e8dea7ecf2aaa5 198-218,233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.10",
+  "base_commit_sha": "d5e4612f6fa756dfe68aced547c44135d47a70d9",
+  "prompts": {},
+  "humans": {
+    "h_852ec775267a95": {
+      "author": "lixiaoxiang <lixiaoxiang3@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_ddaf920f455d44": {
+      "agent_id": {
+        "tool": "opencode2",
+        "id": "ses_e13a78e48ffeQIEfzhEvlK5K4L",
+        "model": "DeepSeek-V4.1-Flash-1017"
+      },
+      "human_author": "lixiaoxiang <lixiaoxiang3@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"DeepSeek-V4.1-Flash-1017":{"additions":77}},
+        "stats_total_additions": 77
+      }
+    }
+  }
+}
