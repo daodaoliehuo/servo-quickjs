@@ -1,7 +1,9 @@
 mozjs/src/engine/realm.rs
   s_1a294526e33420::t_2b7a93125ae434 198-218,233
+  s_ddaf920f455d44::t_e8dea7ecf2aaa5 198-218,233
 mozjs/src/engine/webassembly.js
   s_1a294526e33420::t_2b7a93125ae434 1-55
+  s_ddaf920f455d44::t_cc069a383045ff 1-55
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +13,9 @@ mozjs/src/engine/webassembly.js
   "humans": {
     "h_0e1c9c0b9b85b6": {
       "author": "daodaoliehuo <352812717@qq.com>"
+    },
+    "h_852ec775267a95": {
+      "author": "lixiaoxiang <lixiaoxiang3@h-partners.com>"
     }
   },
   "sessions": {
@@ -21,6 +26,18 @@ mozjs/src/engine/webassembly.js
         "model": "DeepSeek-V4.1-Flash-1017"
       },
       "human_author": "daodaoliehuo <352812717@qq.com>",
+      "custom_attributes": {
+        "stats_models": {"DeepSeek-V4.1-Flash-1017":{"additions":77}},
+        "stats_total_additions": 77
+      }
+    },
+    "s_ddaf920f455d44": {
+      "agent_id": {
+        "tool": "opencode2",
+        "id": "ses_e13a78e48ffeQIEfzhEvlK5K4L",
+        "model": "DeepSeek-V4.1-Flash-1017"
+      },
+      "human_author": "lixiaoxiang <lixiaoxiang3@h-partners.com>",
       "custom_attributes": {
         "stats_models": {"DeepSeek-V4.1-Flash-1017":{"additions":77}},
         "stats_total_additions": 77
