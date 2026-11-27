@@ -1,0 +1,21 @@
+docs/design.md
+  s_1a294526e33420::t_055113ac4585eb 268
+servo-quickjs/quickjs/quickjs.c
+  s_1a294526e33420::t_3b1a33ed0485f4 6244,6260-6261,6276-6277,6321,21671-21687
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.10",
+  "base_commit_sha": "f0874229035bfd780470f86a9941d2e761dce8cc",
+  "prompts": {},
+  "sessions": {
+    "s_1a294526e33420": {
+      "agent_id": {
+        "tool": "opencode2",
+        "id": "ses_dee93e807ffeijT4e3JGROE024",
+        "model": "DeepSeek-V4.1-Flash-1017"
+      },
+      "human_author": "daodaoliehuo <352812717@qq.com>"
+    }
+  }
+}
