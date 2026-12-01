@@ -37,6 +37,32 @@ Copy this block for each fix. Keep newest records first.
 
 ## Records
 
+## eval.environment_chain
+
+- Date: 2026-12-01
+- Owner: servo-ohos engine contract
+- Issue: https://github.com/openharmony-rs/servo-ohos/issues/57
+- Previous status: known-bug
+- Previous severity: P2
+- Fixed in: servo-quickjs bcc0611
+- Shim change: `compile_function` emits the environment-chain `with` scopes in reverse, so the first object passed to `AppendToEnvironmentChain` becomes the innermost `with` and resolves first. This matches SpiderMonkey, which gives earlier appends precedence.
+- Regression: `tools/run.sh run-quickjs-against-golden --case eval.environment_chain`
+- Result: `1 compared, 0 mismatches, 0 unaccepted, 0 missing`; both engines record `environment_chain_result = 13` and `environment_chain_precedence = true`.
+- Follow-up: none
+
+## edge.eval.compile_and_environment
+
+- Date: 2026-12-01
+- Owner: servo-ohos engine contract
+- Issue: https://github.com/openharmony-rs/servo-ohos/issues/57
+- Previous status: known-bug
+- Previous severity: P2
+- Fixed in: servo-quickjs bcc0611
+- Shim change: Same environment-chain append-order fix as `eval.environment_chain`: `compile_function` now emits the appended scopes in reverse so the inner (earlier appended) scope shadows the outer scope, and the compiled function returns 13 instead of 12.
+- Regression: `tools/run.sh run-quickjs-against-golden --case edge.eval.compile_and_environment`
+- Result: `1 compared, 0 mismatches, 0 unaccepted, 0 missing`; both engines record `environment_call_result = 13`.
+- Follow-up: none
+
 ## errors.get_scripted_caller_private_api
 
 - Date: 2026-11-30
