@@ -37,6 +37,19 @@ Copy this block for each fix. Keep newest records first.
 
 ## Records
 
+## debugger.new_global_object_hook
+
+- Date: 2026-12-01
+- Owner: servo-ohos engine contract
+- Issue: https://github.com/openharmony-rs/servo-quickjs/issues/28
+- Previous status: known-bug
+- Previous severity: P3
+- Fixed in: servo-quickjs c35e88e
+- Shim change: `JS_FireOnNewGlobalObject` now notifies each installed debugger emulation through a new `newGlobalObject` host method, which fires the `onNewGlobalObject` hook of every `Debugger` (held weakly in a new `allDebuggers` registry, so a Debugger with no debuggee is included) with a `Debugger.Object` of the global. `JS_NewGlobalObject` also fires the hook as its final act when `FireOnNewGlobalHook` is requested. Previously the function had an empty body and the hook never fired.
+- Regression: `tools/run.sh run-quickjs-against-golden --case debugger.new_global_object_hook`
+- Result: `1 compared, 0 mismatches, 0 unaccepted, 0 missing`; both engines record `on_new_global_object = 1`.
+- Follow-up: none
+
 ## runtime.context_lifecycle
 
 - Date: 2026-12-01
