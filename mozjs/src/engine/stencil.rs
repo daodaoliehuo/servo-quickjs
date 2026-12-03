@@ -162,10 +162,8 @@ unsafe fn compile_utf8_to_stencil(
     units: *const u8,
     len: usize,
     kind: StencilKind,
-    #[cfg_attr(not(qjs_debugger), allow(unused_variables))]
-    text: *const u8,
-    #[cfg_attr(not(qjs_debugger), allow(unused_variables))]
-    text_len: usize,
+    #[cfg_attr(not(qjs_debugger), allow(unused_variables))] text: *const u8,
+    #[cfg_attr(not(qjs_debugger), allow(unused_variables))] text_len: usize,
 ) -> *mut root::JS::Stencil {
     let fc = &mut *(fc as *mut FrontendContext);
     let options = self::options(options);
@@ -806,8 +804,8 @@ unsafe fn instantiate_module_for_debuggers(
         buf.as_ptr() as *const c_char,
         buf.len() - 1,
         source.url.as_ptr(),
-        flags |
-            (q::JS_EVAL_TYPE_MODULE | q::JS_EVAL_FLAG_COMPILE_ONLY | q::JS_EVAL_FLAG_NO_RESOLVE)
+        flags
+            | (q::JS_EVAL_TYPE_MODULE | q::JS_EVAL_FLAG_COMPILE_ONLY | q::JS_EVAL_FLAG_NO_RESOLVE)
                 as i32,
     );
     if module.tag() == q::JS_TAG_EXCEPTION {

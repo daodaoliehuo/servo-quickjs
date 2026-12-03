@@ -20,15 +20,15 @@
 
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
-use std::ffi::{CStr, c_char, c_int, c_void};
+use std::ffi::{c_char, c_int, c_void, CStr};
 use std::marker::PhantomData;
 use std::ptr;
 use std::sync::OnceLock;
 
 use servo_quickjs as q;
 
-use super::eval::{CompileOptions, options, padded, source_buffer, units, utf16_source};
-use super::{Cx, RealmData, adopt_object, obj_val, val_obj};
+use super::eval::{options, padded, source_buffer, units, utf16_source, CompileOptions};
+use super::{adopt_object, obj_val, val_obj, Cx, RealmData};
 use crate::sys::jsapi as root;
 use crate::sys::jsval::JSVal;
 

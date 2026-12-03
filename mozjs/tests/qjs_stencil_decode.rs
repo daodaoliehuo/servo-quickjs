@@ -62,9 +62,9 @@ fn bytecode(source: &str, kind: Kind) -> Vec<u8> {
         let flags = match kind {
             Kind::Script => qjs::JS_EVAL_TYPE_GLOBAL | qjs::JS_EVAL_FLAG_COMPILE_ONLY,
             Kind::Module => {
-                qjs::JS_EVAL_TYPE_MODULE |
-                    qjs::JS_EVAL_FLAG_COMPILE_ONLY |
-                    qjs::JS_EVAL_FLAG_NO_RESOLVE
+                qjs::JS_EVAL_TYPE_MODULE
+                    | qjs::JS_EVAL_FLAG_COMPILE_ONLY
+                    | qjs::JS_EVAL_FLAG_NO_RESOLVE
             }
         } as i32;
         let compiled = qjs::JS_Eval(

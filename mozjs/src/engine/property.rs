@@ -10,7 +10,7 @@ use std::ptr;
 use servo_quickjs as q;
 
 use super::class::new_function;
-use super::{Cx, obj_val};
+use super::{obj_val, Cx};
 use crate::sys::jsapi as root;
 use crate::sys::jsval::JSVal;
 

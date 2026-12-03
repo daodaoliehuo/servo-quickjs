@@ -14,20 +14,19 @@ use std::sync::{Arc, OnceLock};
 use mozjs::context::{JSContext, RawJSContext};
 use mozjs::conversions::jsstr_to_string;
 use mozjs::glue::{CreateWrapperProxyHandler, GetWindowProxyClass, NewWindowProxy, ProxyTraps};
+use mozjs::jsapi::CompileModuleScriptToStencil2;
 use mozjs::jsapi::{
     self, GCReason, JSObject, OnNewGlobalHookOption, SetWindowProxy, SetWindowProxyClass, Value,
 };
 use mozjs::jsval::{JSVal, ObjectValue, UndefinedValue};
-use mozjs::offthread::{FrontendContext, compile_to_stencil_offthread};
+use mozjs::offthread::{compile_to_stencil_offthread, FrontendContext};
 use mozjs::realm::AutoRealm;
 use mozjs::rooted;
 use mozjs::rust::wrappers2::{
-    ClearKeptObjects, Compile, CompileFunction, CompileModule, CompileModule1,
-    Evaluate, InstantiateGlobalStencil, InstantiateModuleStencil, JS_DefineDebuggerObject,
-    JS_ExecuteScript, JS_NewGlobalObject, JS_SetNativeStackQuota, JS_SetProperty, ModuleEvaluate,
-    ModuleLink, JS_GC,
+    ClearKeptObjects, Compile, CompileFunction, CompileModule, CompileModule1, Evaluate,
+    InstantiateGlobalStencil, InstantiateModuleStencil, JS_DefineDebuggerObject, JS_ExecuteScript,
+    JS_NewGlobalObject, JS_SetNativeStackQuota, JS_SetProperty, ModuleEvaluate, ModuleLink, JS_GC,
 };
-use mozjs::jsapi::CompileModuleScriptToStencil2;
 use mozjs::rust::{
     evaluate_script, transform_str_to_source_text, transform_u16_to_source_text,
     CompileOptionsWrapper, EnvironmentChain, HandleObject as SafeHandleObject, JSEngine,
@@ -613,8 +612,11 @@ fn new_scripts_of_other_compile_paths() {
 
             // A module compiled to a stencil with a frontend context is reported like a module
             // compiled here, and keeps its sourceURL.
-            let mut options =
-                CompileOptionsWrapper::new(cx, c"https://example.com/off-thread-module.js".to_owned(), 1);
+            let mut options = CompileOptionsWrapper::new(
+                cx,
+                c"https://example.com/off-thread-module.js".to_owned(),
+                1,
+            );
             options.set_introduction_type(c"importedModule");
             let fc = FrontendContext::new();
             let owning = OwningCompileOptionsWrapper::new_for_fc(&fc, options.ptr);
@@ -628,12 +630,8 @@ fn new_scripts_of_other_compile_paths() {
             .mRawPtr;
             assert!(!module_stencil.is_null());
             let instantiate_options = (&owning).into();
-            let module = InstantiateModuleStencil(
-                cx,
-                &instantiate_options,
-                module_stencil,
-                ptr::null_mut(),
-            );
+            let module =
+                InstantiateModuleStencil(cx, &instantiate_options, module_stencil, ptr::null_mut());
             assert!(!module.is_null());
             jsapi::StencilRelease(module_stencil);
         }
